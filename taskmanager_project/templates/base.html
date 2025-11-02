@@ -1,57 +1,42 @@
-
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="{% static 'javascript/base_script.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/base_style.css' %}">
     <meta charset="UTF-8">
-    <title>{% block title %}My Site{% endblock %}</title>
-    <!-- Add Font Awesome and Google Fonts links -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600&display=swap" rel="stylesheet">
-    
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Reminder App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <nav class="sidebar">
-        
-        <i id="btn" class="fa-solid fa-bars"></i>
-        <ul class="nav-links">
-            <li>
-                <a href="{% url 'all' %}">
-                <i class="fa-solid fa-house"></i>
-                <span>All</span>
-                </a>
-            </li>
-            <li>
-                <a href="{% url 'about' %}">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>About</span>
-                </a>
-            </li>
-             <li>
-                <a href="{% url 'add' %}">
-                <i class="fa-solid fa-sliders"></i>
-                <span>Add task</span>
-                </a>
-            </li>
-             <li>
-                <a href="/completed_task">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                <span>Completed task</span>
-                </a>
-            </li>
-            
-        </ul>
-    </nav>
+    <header>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <h1>Reminder App</h1>
+        <p>Stay organized and never forget a thing!</p>
+        <div id="usernameDisplay" class="username-display"></div>
+    </header>
 
-    <main>
-        {% block content %}
-        {% endblock %}
+    <div class="sidebar" id="sidebar">
+        <h2>Categories</h2>
+        <ul>
+            <li><a href="#all" class="category-link active" data-category="all">All Reminders</a></li>
+            <li><a href="#work" class="category-link" data-category="work">Work</a></li>
+            <li><a href="#personal" class="category-link" data-category="personal">Personal</a></li>
+            <li><a href="#health" class="category-link" data-category="health">Health</a></li>
+        </ul>
+    </div>
+
+    <main class="container" id="main">
+        {% block content %}{% endblock %}
     </main>
 
-    
+    <footer>
+        <p>&copy; 2025 Reminder App. Built for productivity.</p>
+    </footer>
+
+    <script src="{% static 'js/reminder_script.js' %}"></script>
 </body>
 </html>
